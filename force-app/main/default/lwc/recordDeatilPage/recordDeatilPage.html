@@ -1,0 +1,34 @@
+<!-- <template>
+    <lightning-card title="LDS Record Form" icon-name="standard:account">
+        <div class="slds-var-m-around_medium">
+            <lightning-record-form record-id={recordId} object-api-name={objectApiName} layout-type="Full" mode="view">
+            </lightning-record-form>
+        </div>
+    </lightning-card>
+</template> -->
+<template>
+	<lightning-card title="Recent Records List" icon-name="standard:multi_picklist">
+		<div class="slds-grid slds-w`rap slds-gutter_small">
+			<template for:each={records} for:item="rec">
+				<div key={rec.Id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-5 slds-p-around_small">
+					<div class="slds-box slds-theme_default">
+						<lightning-record-view-form record-id={rec.Id} object-api-name={objectApiName}>
+							<lightning-output-field field-name="Id"></lightning-output-field>
+							<lightning-output-field field-name="Name"></lightning-output-field>
+							<lightning-output-field field-name="Amount"></lightning-output-field>
+							<lightning-output-field field-name="Type"></lightning-output-field>
+							<lightning-output-field field-name="Description"></lightning-output-field>
+						</lightning-record-view-form>
+					</div>
+				</div>
+			</template>
+		</div>
+	</lightning-card>
+</template>
+<!-- <div key={rec.Id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-5 slds-p-around_small">
+	<div class="slds-box slds-theme_default">
+		<lightning-record-view-form record-id={rec.Id} object-api-name={objectApiName}>
+			<lightning-output-field field-name="Name"></lightning-output-field>
+		</lightning-record-view-form>
+	</div>
+</div> -->
